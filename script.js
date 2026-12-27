@@ -1,5 +1,5 @@
 
-// Плавное появление элементов при прокрутке
+// 1. Плавное появление элементов при прокрутке
 
 const sections = document.querySelectorAll("section");
 
@@ -17,28 +17,154 @@ sections.forEach((section) => {
 });
 
 
+// 2. Переключение темы
+
 const themeButton = document.getElementById("theme-toggle");
 
-// Загружаем сохранённую тему
-let savedTheme = localStorage.getItem("theme");
+let currentTheme = localStorage.getItem("theme") || "dark";
 
-if (savedTheme === "light") {
-    document.body.classList.add("light-theme");
-    themeButton.textContent = "🌙 Тёмная тема";
-} else {
-    themeButton.textContent = "☀️ Светлая тема";
+function updateTheme() {
+    document.body.classList.toggle("light-theme", currentTheme === "light");
+
+    if (currentLanguage === "ru") {
+        themeButton.textContent =
+            currentTheme === "light" ? "🌙 Тёмная тема" : "☀️ Светлая тема";
+    } else {
+        themeButton.textContent =
+            currentTheme === "light" ? "🌙 Dark theme" : "☀️ Light theme";
+    }
 }
 
-// Переключаем тему и сохраняем выбор
 themeButton.addEventListener("click", () => {
-    document.body.classList.toggle("light-theme");
+    currentTheme = currentTheme === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", currentTheme);
+    updateTheme();
+});
 
-    if (document.body.classList.contains("light-theme")) {
-        localStorage.setItem("theme", "light");
-        themeButton.textContent = "🌙 Тёмная тема";
+
+// 3. Переключение языка
+
+const languageButton = document.getElementById("language-toggle");
+
+let currentLanguage = localStorage.getItem("language") || "ru";
+
+function updateLanguage() {
+    const elements = document.querySelectorAll("[data-ru][data-en]");
+
+    elements.forEach((element) => {
+        element.textContent = element.dataset[currentLanguage];
+    });
+
+    document.documentElement.lang = currentLanguage;
+
+    document.title =
+        currentLanguage === "ru" ? "Моё портфолио" : "My Portfolio";
+
+    languageButton.textContent =
+        currentLanguage === "ru" ? "EN" : "RU";
+
+    updateTheme();
+}
+
+languageButton.addEventListener("click", () => {
+    currentLanguage = currentLanguage === "ru" ? "en" : "ru";
+
+    localStorage.setItem("language", currentLanguage);
+
+    updateLanguage();
+});
+
+
+// 4. Загружаем сохранённые настройки
+
+updateLanguage();
+// 5. Создание плавающих частиц
+
+const particlesContainer = document.getElementById("particles");
+
+for (let i = 0; i < 40; i++) {
+    const particle = document.createElement("div");
+
+    particle.classList.add("particle");
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 8 + "s";
+
+    particlesContainer.appendChild(particle);
+}
+// 6. Экран загрузки
+
+window.addEventListener("load", () => {
+    const loader = document.getElementById("loader");
+
+    setTimeout(() => {
+        loader.classList.add("hidden-loader");
+    }, 700);
+});
+// 7. Кнопка возврата наверх
+
+const backToTop = document.getElementById("back-to-top");
+
+window.addEventListener("scroll", () => {
+    if (window.scrollY > 300) {
+        backToTop.classList.add("visible");
     } else {
-        localStorage.setItem("theme", "dark");
-        themeButton.textContent = "☀️ Светлая тема";
+        backToTop.classList.remove("visible");
     }
 });
 
+backToTop.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+// 8. Отправка сообщений через EmailJS
+
+emailjs.init({
+    publicKey: "rHILMdS9KKhRuilNQ"
+});
+
+const messageForm = document.getElementById("message-form");
+const formStatus = document.getElementById("form-status");
+const sendButton = document.getElementById("send-button");
+const buttonText = document.getElementById("button-text");
+const buttonLoader = document.getElementById("button-loader");
+messageForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+    sendButton.disabled = true;
+buttonText.textContent = "Отправка...";
+buttonLoader.classList.add("active");
+
+    const inputs = messageForm.querySelectorAll("input");
+    const message = messageForm.querySelector("textarea");
+
+    const templateParams = {
+        from_name: inputs[0].value,
+        from_email: inputs[1].value,
+        message: message.value
+    };
+
+  emailjs.send(
+    "service_xhmrsur",
+    "template_iv0p2y8",
+    templateParams
+).then(() => {
+    formStatus.textContent = "✓ Сообщение успешно отправлено!";
+    formStatus.style.opacity = "1";
+    formStatus.className = "show success";
+    messageForm.reset();
+    sendButton.disabled = false;
+buttonText.textContent = "Отправить сообщение";
+buttonLoader.classList.remove("active");
+}).catch((error) => {
+    formStatus.textContent = "Ошибка отправки. Попробуй ещё раз.";
+    formStatus.style.opacity = "1";
+    formStatus.className = "show error";
+    console.error(error);
+    sendButton.disabled = false;
+buttonText.textContent = "Отправить сообщение";
+buttonLoader.classList.remove("active");
+});
+});
