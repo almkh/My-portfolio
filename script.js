@@ -133,6 +133,13 @@ const buttonText = document.getElementById("button-text");
 const buttonLoader = document.getElementById("button-loader");
 messageForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    const captchaToken = grecaptcha.getResponse();
+
+if (!captchaToken) {
+    formStatus.textContent = "Подтверди, что ты не робот!";
+    formStatus.className = "show error";
+    return;
+}
     sendButton.disabled = true;
 buttonText.textContent = "Отправка...";
 buttonLoader.classList.add("active");
@@ -140,11 +147,19 @@ buttonLoader.classList.add("active");
     const inputs = messageForm.querySelectorAll("input");
     const message = messageForm.querySelector("textarea");
 
-    const templateParams = {
-        from_name: inputs[0].value,
-        from_email: inputs[1].value,
-        message: message.value
-    };
+
+if (!captchaToken) {
+    formStatus.textContent = "Подтверди, что ты не робот!";
+    formStatus.className = "show error";
+    return;
+}
+
+const templateParams = {
+    from_name: inputs[0].value,
+    from_email: inputs[1].value,
+    message: message.value,
+    "g-recaptcha-response": captchaToken
+};
 
   emailjs.send(
     "service_xhmrsur",
@@ -155,6 +170,7 @@ buttonLoader.classList.add("active");
     formStatus.style.opacity = "1";
     formStatus.className = "show success";
     messageForm.reset();
+    grecaptcha.reset();
     sendButton.disabled = false;
 buttonText.textContent = "Отправить сообщение";
 buttonLoader.classList.remove("active");
@@ -163,6 +179,7 @@ buttonLoader.classList.remove("active");
     formStatus.style.opacity = "1";
     formStatus.className = "show error";
     console.error(error);
+    grecaptcha.reset();
     sendButton.disabled = false;
 buttonText.textContent = "Отправить сообщение";
 buttonLoader.classList.remove("active");
