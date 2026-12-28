@@ -12,15 +12,15 @@ body {
     background:
         radial-gradient(
             circle at 20% 30%,
-            rgba(30, 110, 180, 0.18),
+            rgba(126, 34, 206, 0.18),
             transparent 35%
         ),
         radial-gradient(
             circle at 80% 70%,
-            rgba(40, 80, 160, 0.15),
+            rgba(88, 28, 135, 0.15),
             transparent 35%
         ),
-        #07111f;
+        #0b0614;
 
     color: white;
     font-family: Arial, sans-serif;
@@ -51,15 +51,15 @@ header {
 
     padding: 20px 8%;
 
-    background: rgba(7, 17, 31, 0.65);
+    background: rgba(11, 6, 20, 0.65);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
 
-    border-bottom: 1px solid rgba(85, 185, 255, 0.2);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.2);
 }
 
 header h2 {
-    color: #55b9ff;
+    color: #a855f7;
     letter-spacing: 3px;
 }
 
@@ -69,13 +69,13 @@ nav {
 }
 
 nav a {
-    color: #b8c7d9;
+    color: #cdbfe0;
     text-decoration: none;
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: #55b9ff;
+    color: #a855f7;
 }
 
 .hero {
@@ -88,7 +88,7 @@ nav a:hover {
 }
 
 .subtitle {
-    color: #55b9ff;
+    color: #a855f7;
     letter-spacing: 3px;
     font-size: 13px;
     margin-bottom: 25px;
@@ -101,7 +101,7 @@ nav a:hover {
 }
 
 .description {
-    color: #9aabc0;
+    color: #ad9fc2;
     font-size: 18px;
     max-width: 500px;
     line-height: 1.7;
@@ -109,7 +109,7 @@ nav a:hover {
 }
 
 .button {
-    background: #168bd0;
+    background: #7e22ce;
     color: white;
     padding: 15px 30px;
     border-radius: 8px;
@@ -118,13 +118,13 @@ nav a:hover {
 }
 
 .button:hover {
-    background: #36a9f0;
+    background: #9333ea;
     transform: translateY(-3px);
 }
 
 section:not(.hero) {
     padding: 80px 10%;
-    border-top: 1px solid #17283d;
+    border-top: 1px solid #2a1845;
 }
 
 section h2 {
@@ -133,15 +133,15 @@ section h2 {
 }
 
 section p {
-    color: #9aabc0;
+    color: #ad9fc2;
     line-height: 1.7;
 }
 
 footer {
     padding: 30px 10%;
-    color: #71839b;
+    color: #85769c;
     text-align: center;
-    border-top: 1px solid #17283d;
+    border-top: 1px solid #2a1845;
 }
 /* Анимация появления */
 
@@ -168,11 +168,11 @@ footer {
 
     background: linear-gradient(
         145deg,
-        rgba(20, 45, 70, 0.9),
-        rgba(7, 17, 31, 0.95)
+        rgba(40, 18, 68, 0.9),
+        rgba(11, 6, 20, 0.95)
     );
 
-    border: 1px solid rgba(85, 185, 255, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.2);
     border-radius: 16px;
 
     padding: 30px;
@@ -183,31 +183,31 @@ footer {
 .project-card:hover {
     transform: translateY(-10px) scale(1.02);
 
-    border-color: #55b9ff;
+    border-color: #a855f7;
 
     box-shadow:
         0 15px 40px rgba(0, 0, 0, 0.3),
-        0 0 25px rgba(85, 185, 255, 0.2);
+        0 0 25px rgba(168, 85, 247, 0.2);
 }
 
 .project-card:hover {
     transform: translateY(-10px) scale(1.02);
 
-    border-color: #55b9ff;
+    border-color: #a855f7;
 
     box-shadow:
         0 15px 40px rgba(0, 0, 0, 0.3),
-        0 0 25px rgba(85, 185, 255, 0.2);
+        0 0 25px rgba(168, 85, 247, 0.2);
 }
 
 .project-card:hover {
     transform: translateY(-8px);
-    border-color: #55b9ff;
-    box-shadow: 0 0 25px rgba(85, 185, 255, 0.25);
+    border-color: #a855f7;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
 }
 
 .project-card span {
-    color: #55b9ff;
+    color: #a855f7;
     font-size: 12px;
 }
 
@@ -216,7 +216,7 @@ footer {
 }
 
 .project-card p {
-    color: #9aabc0;
+    color: #ad9fc2;
     line-height: 1.6;
 }
 
@@ -228,9 +228,9 @@ footer {
 /* Кнопка переключения темы */
 
 #theme-toggle {
-    background: #142943;
+    background: #24123f;
     color: white;
-    border: 1px solid #55b9ff;
+    border: 1px solid #a855f7;
     padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
@@ -238,44 +238,44 @@ footer {
 }
 
 #theme-toggle:hover {
-    background: #168bd0;
+    background: #7e22ce;
 }
 
 /* Светлая тема */
 
 body.light-theme {
-    background: #edf4fb;
-    color: #10243b;
+    background: #f6f1fd;
+    color: #1f1033;
 }
 
 body.light-theme header,
 body.light-theme section,
 body.light-theme footer {
-    border-color: #cbd9e8;
+    border-color: #ddcdef;
 }
 
 body.light-theme nav a {
-    color: #344b65;
+    color: #47345f;
 }
 
 body.light-theme .description,
 body.light-theme section p {
-    color: #52677f;
+    color: #645278;
 }
 
 body.light-theme .project-card {
     background: #ffffff;
-    border-color: #cbd9e8;
+    border-color: #ddcdef;
 }
 
 body.light-theme .project-card p {
-    color: #52677f;
+    color: #645278;
 }
 
 body.light-theme #theme-toggle {
     background: #ffffff;
-    color: #10243b;
-    border-color: #168bd0;
+    color: #1f1033;
+    border-color: #7e22ce;
 }
 html {
     scroll-behavior: smooth;
@@ -284,17 +284,17 @@ html {
     display: inline-block;
     margin-left: 12px;
     padding: 12px 24px;
-    color: #55b9ff;
+    color: #a855f7;
     text-decoration: none;
-    border: 1px solid #55b9ff;
+    border: 1px solid #a855f7;
     border-radius: 8px;
     transition: 0.3s;
 }
 
 .contact-button:hover {
-    background: #55b9ff;
-    color: #07111f;
-    box-shadow: 0 0 20px rgba(85, 185, 255, 0.4);
+    background: #a855f7;
+    color: #0b0614;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
 }
 @media (max-width: 600px) {
     header {
@@ -353,7 +353,7 @@ html {
     width: 160px;
     height: 160px;
 
-    background: #55b9ff;
+    background: #a855f7;
     opacity: 0.08;
     filter: blur(60px);
 
@@ -366,9 +366,9 @@ html {
     transform: scale(1.5);
 }
 #language-toggle {
-    background: rgba(85, 185, 255, 0.1);
-    color: #55b9ff;
-    border: 1px solid #55b9ff;
+    background: rgba(168, 85, 247, 0.1);
+    color: #a855f7;
+    border: 1px solid #a855f7;
     padding: 10px 16px;
     border-radius: 8px;
     cursor: pointer;
@@ -376,8 +376,8 @@ html {
 }
 
 #language-toggle:hover {
-    background: #55b9ff;
-    color: #07111f;
+    background: #a855f7;
+    color: #0b0614;
 }
 section[id] {
     scroll-margin-top: 120px;
@@ -392,26 +392,26 @@ section[id] {
 
 .hero-contacts a {
     padding: 13px 28px;
-    border: 1px solid #55b9ff;
+    border: 1px solid #a855f7;
     border-radius: 8px;
-    color: #55b9ff;
+    color: #a855f7;
     text-decoration: none;
     font-weight: bold;
     transition: 0.3s;
 }
 
 .hero-contacts a:hover {
-    background: #168bd0;
+    background: #7e22ce;
     color: white;
     transform: translateY(-4px);
-    box-shadow: 0 0 20px rgba(85, 185, 255, 0.3);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
 }
 
 /* Ник разработчика */
 
 .username {
     margin-top: 20px;
-    color: #55b9ff;
+    color: #a855f7;
     letter-spacing: 3px;
     font-size: 13px;
 }
@@ -423,10 +423,10 @@ section[id] {
 
 .project-card:hover {
     transform: translateY(-10px);
-    border-color: #55b9ff;
+    border-color: #a855f7;
     box-shadow:
-        0 0 15px rgba(85, 185, 255, 0.2),
-        0 0 35px rgba(85, 185, 255, 0.15);
+        0 0 15px rgba(168, 85, 247, 0.2),
+        0 0 35px rgba(168, 85, 247, 0.15);
 }
 
 /* Свечение кнопок */
@@ -434,7 +434,7 @@ section[id] {
 .hero-contacts a:hover,
 .button:hover,
 .contact-button:hover {
-    box-shadow: 0 0 25px rgba(85, 185, 255, 0.5);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
 }
 /* Фон с частицами */
 
@@ -452,9 +452,9 @@ section[id] {
     position: absolute;
     width: 4px;
     height: 4px;
-    background: #55b9ff;
+    background: #a855f7;
     border-radius: 50%;
-    box-shadow: 0 0 12px #55b9ff;
+    box-shadow: 0 0 12px #a855f7;
     animation: floatParticle 8s infinite ease-in-out;
 }
 
@@ -489,29 +489,29 @@ footer {
     text-align: center;
     background: linear-gradient(
         145deg,
-        rgba(20, 45, 70, 0.9),
-        rgba(7, 17, 31, 0.95)
+        rgba(40, 18, 68, 0.9),
+        rgba(11, 6, 20, 0.95)
     );
-    border: 1px solid rgba(85, 185, 255, 0.25);
+    border: 1px solid rgba(168, 85, 247, 0.25);
     border-radius: 16px;
     transition: 0.4s ease;
 }
 
 .skill-card h3 {
-    color: #55b9ff;
+    color: #a855f7;
     font-size: 24px;
     margin-bottom: 12px;
 }
 
 .skill-card p {
-    color: #9aabc0;
+    color: #ad9fc2;
     font-size: 14px;
 }
 
 .skill-card:hover {
     transform: translateY(-8px);
-    border-color: #55b9ff;
-    box-shadow: 0 0 25px rgba(85, 185, 255, 0.25);
+    border-color: #a855f7;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
 }
 
 /* Адаптация для телефона */
@@ -534,7 +534,7 @@ footer {
     max-width: 750px;
     margin: 45px auto 0;
     padding-left: 35px;
-    border-left: 2px solid rgba(85, 185, 255, 0.4);
+    border-left: 2px solid rgba(168, 85, 247, 0.4);
 }
 
 .timeline-item {
@@ -545,10 +545,10 @@ footer {
     padding: 25px;
     background: linear-gradient(
         145deg,
-        rgba(20, 45, 70, 0.9),
-        rgba(7, 17, 31, 0.95)
+        rgba(40, 18, 68, 0.9),
+        rgba(11, 6, 20, 0.95)
     );
-    border: 1px solid rgba(85, 185, 255, 0.2);
+    border: 1px solid rgba(168, 85, 247, 0.2);
     border-radius: 14px;
     transition: 0.3s ease;
 }
@@ -560,13 +560,13 @@ footer {
     top: 30px;
     width: 14px;
     height: 14px;
-    background: #55b9ff;
+    background: #a855f7;
     border-radius: 50%;
-    box-shadow: 0 0 15px #55b9ff;
+    box-shadow: 0 0 15px #a855f7;
 }
 
 .timeline-item > span {
-    color: #55b9ff;
+    color: #a855f7;
     font-size: 22px;
     font-weight: bold;
 }
@@ -578,8 +578,8 @@ footer {
 
 .timeline-item:hover {
     transform: translateX(8px);
-    border-color: #55b9ff;
-    box-shadow: 0 0 25px rgba(85, 185, 255, 0.2);
+    border-color: #a855f7;
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.2);
 }
 
 @media (max-width: 600px) {
@@ -602,7 +602,7 @@ footer {
     width: 100%;
     height: 7px;
     margin-top: 18px;
-    background: rgba(85, 185, 255, 0.15);
+    background: rgba(168, 85, 247, 0.15);
     border-radius: 10px;
     overflow: hidden;
 }
@@ -610,8 +610,8 @@ footer {
 .progress {
     height: 100%;
     border-radius: 10px;
-    background: linear-gradient(90deg, #168bd0, #55b9ff);
-    box-shadow: 0 0 12px #55b9ff;
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    box-shadow: 0 0 12px #a855f7;
     animation: progressAppear 1.5s ease forwards;
     transform-origin: left;
 }
@@ -645,7 +645,7 @@ footer {
 .skill-card span {
     display: inline-block;
     margin-top: 12px;
-    color: #55b9ff;
+    color: #a855f7;
     font-size: 12px;
     letter-spacing: 1px;
 }
@@ -658,7 +658,7 @@ footer {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #07111f;
+    background: #0b0614;
     transition: opacity 0.6s ease, visibility 0.6s ease;
 }
 
@@ -667,22 +667,22 @@ footer {
 }
 
 .loader-content h1 {
-    color: #55b9ff;
+    color: #a855f7;
     font-size: 60px;
     letter-spacing: 8px;
-    text-shadow: 0 0 25px rgba(85, 185, 255, 0.6);
+    text-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
 }
 
 .loader-line {
     width: 180px;
     height: 3px;
     margin: 20px auto;
-    background: linear-gradient(90deg, transparent, #55b9ff, transparent);
+    background: linear-gradient(90deg, transparent, #a855f7, transparent);
     animation: loaderMove 1.2s infinite ease-in-out;
 }
 
 .loader-content p {
-    color: #9aabc0;
+    color: #ad9fc2;
     font-size: 12px;
     letter-spacing: 4px;
 }
@@ -707,9 +707,9 @@ footer {
 footer {
     padding: 30px 20px;
     text-align: center;
-    border-top: 1px solid rgba(85, 185, 255, 0.2);
-    background: rgba(7, 17, 31, 0.7);
-    color: #9aabc0;
+    border-top: 1px solid rgba(168, 85, 247, 0.2);
+    background: rgba(11, 6, 20, 0.7);
+    color: #ad9fc2;
     font-size: 13px;
 }
 
@@ -718,7 +718,7 @@ footer p {
 }
 
 footer p:first-child {
-    color: #55b9ff;
+    color: #a855f7;
     letter-spacing: 1px;
 }
 /* Кнопка возврата наверх */
@@ -728,10 +728,10 @@ footer p:first-child {
     bottom: 25px;
     width: 45px;
     height: 45px;
-    border: 1px solid #55b9ff;
+    border: 1px solid #a855f7;
     border-radius: 12px;
-    background: #10243a;
-    color: #55b9ff;
+    background: #1b0e30;
+    color: #a855f7;
     font-size: 25px;
     cursor: pointer;
     opacity: 0;
@@ -746,8 +746,8 @@ footer p:first-child {
 }
 
 #back-to-top:hover {
-    background: #55b9ff;
-    color: #07111f;
+    background: #a855f7;
+    color: #0b0614;
     transform: translateY(-4px);
 }
 /* Форма обратной связи */
@@ -755,13 +755,13 @@ footer p:first-child {
     max-width: 550px;
     margin: 50px auto 0;
     padding: 30px;
-    background: rgba(16, 36, 58, 0.7);
-    border: 1px solid rgba(85, 185, 255, 0.2);
+    background: rgba(27, 14, 48, 0.7);
+    border: 1px solid rgba(168, 85, 247, 0.2);
     border-radius: 18px;
 }
 
 .contact-form h3 {
-    color: #55b9ff;
+    color: #a855f7;
     text-align: center;
     margin-bottom: 25px;
 }
@@ -776,8 +776,8 @@ footer p:first-child {
 #message-form textarea {
     width: 100%;
     padding: 14px;
-    background: #07111f;
-    border: 1px solid rgba(85, 185, 255, 0.25);
+    background: #0b0614;
+    border: 1px solid rgba(168, 85, 247, 0.25);
     border-radius: 10px;
     color: white;
     font-family: inherit;
@@ -787,8 +787,8 @@ footer p:first-child {
 
 #message-form input:focus,
 #message-form textarea:focus {
-    border-color: #55b9ff;
-    box-shadow: 0 0 10px rgba(85, 185, 255, 0.15);
+    border-color: #a855f7;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.15);
 }
 
 #message-form textarea {
@@ -799,8 +799,8 @@ footer p:first-child {
     padding: 14px;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(90deg, #168bd0, #55b9ff);
-    color: #07111f;
+    background: linear-gradient(90deg, #7e22ce, #a855f7);
+    color: #0b0614;
     font-weight: bold;
     cursor: pointer;
     transition: 0.3s;
@@ -808,7 +808,7 @@ footer p:first-child {
 
 #message-form button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 5px 20px rgba(85, 185, 255, 0.3);
+    box-shadow: 0 5px 20px rgba(168, 85, 247, 0.3);
 }
 /* Уведомление формы */
 #form-status {
@@ -828,9 +828,9 @@ footer p:first-child {
 }
 
 #form-status.success {
-    color: #55b9ff;
-    background: rgba(85, 185, 255, 0.12);
-    border: 1px solid rgba(85, 185, 255, 0.3);
+    color: #a855f7;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.3);
 }
 
 #form-status.error {
@@ -874,23 +874,23 @@ body.light-theme .skill-card,
 body.light-theme .timeline-item,
 body.light-theme .contact-form {
     background: #ffffff;
-    border-color: #cbd9e8;
+    border-color: #ddcdef;
 }
 
 body.light-theme .skill-card p,
 body.light-theme footer {
-    color: #52677f;
+    color: #645278;
 }
 
 body.light-theme .timeline-item h3 {
-    color: #10243b;
+    color: #1f1033;
 }
 
 body.light-theme #message-form input,
 body.light-theme #message-form textarea {
-    background: #f6f9fd;
-    border-color: #b7cade;
-    color: #10243b;
+    background: #faf7fe;
+    border-color: #cbb5e6;
+    color: #1f1033;
 }
 
 body.light-theme header h2,
@@ -906,22 +906,22 @@ body.light-theme .contact-button,
 body.light-theme .hero-contacts a,
 body.light-theme #language-toggle,
 body.light-theme #form-status.success {
-    color: #0b6fae;
+    color: #7e22ce;
 }
 
 body.light-theme nav a:hover {
-    color: #0b6fae;
+    color: #7e22ce;
 }
 
 body.light-theme .contact-button:hover,
 body.light-theme .hero-contacts a:hover,
 body.light-theme #language-toggle:hover {
-    background: #0b6fae;
+    background: #7e22ce;
     color: #ffffff;
 }
 
 body.light-theme #theme-toggle:hover {
-    background: #dcecf9;
+    background: #eadcfb;
 }
 
 body.light-theme #form-status.error {
@@ -930,5 +930,15 @@ body.light-theme #form-status.error {
 
 body.light-theme #back-to-top {
     background: #ffffff;
-    color: #0b6fae;
+    color: #7e22ce;
+}
+
+#message-form button,
+.contact-button:hover,
+#language-toggle:hover,
+#back-to-top:hover {
+    color: #ffffff;
+}
+#message-form button {
+    background: linear-gradient(90deg, #7e22ce, #9333ea);
 }
