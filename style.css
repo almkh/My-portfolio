@@ -863,3 +863,72 @@ footer p:first-child {
         transform: rotate(360deg);
     }
 }
+
+/* Светлая тема: шапка, карточки, форма, подвал */
+body.light-theme header,
+body.light-theme footer {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+body.light-theme .skill-card,
+body.light-theme .timeline-item,
+body.light-theme .contact-form {
+    background: #ffffff;
+    border-color: #cbd9e8;
+}
+
+body.light-theme .skill-card p,
+body.light-theme footer {
+    color: #52677f;
+}
+
+body.light-theme .timeline-item h3 {
+    color: #10243b;
+}
+
+body.light-theme #message-form input,
+body.light-theme #message-form textarea {
+    background: #f6f9fd;
+    border-color: #b7cade;
+    color: #10243b;
+}
+
+body.light-theme header h2,
+body.light-theme .subtitle,
+body.light-theme .username,
+body.light-theme .skill-card h3,
+body.light-theme .skill-card span,
+body.light-theme .project-card span,
+body.light-theme .timeline-item > span,
+body.light-theme .contact-form h3,
+body.light-theme footer p:first-child,
+body.light-theme .contact-button,
+body.light-theme .hero-contacts a,
+body.light-theme #language-toggle,
+body.light-theme #form-status.success {
+    color: #0b6fae;
+}
+
+body.light-theme nav a:hover {
+    color: #0b6fae;
+}
+
+body.light-theme .contact-button:hover,
+body.light-theme .hero-contacts a:hover,
+body.light-theme #language-toggle:hover {
+    background: #0b6fae;
+    color: #ffffff;
+}
+
+body.light-theme #theme-toggle:hover {
+    background: #dcecf9;
+}
+
+body.light-theme #form-status.error {
+    color: #b3261e;
+}
+
+body.light-theme #back-to-top {
+    background: #ffffff;
+    color: #0b6fae;
+}
