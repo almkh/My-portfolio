@@ -264,9 +264,9 @@
 
         <section id="contacts">
             <h2 data-ru="Контакты" data-en="Contacts">Контакты</h2>
-            <p data-ru="Связаться со мной можно будет здесь."
-   data-en="You will be able to contact me here.">
-   Связаться со мной можно будет здесь.
+            <p data-ru="Напиши мне, и я отвечу на почту."
+   data-en="Send me a message and I will reply by email.">
+   Напиши мне, и я отвечу на почту.
 </p>
 <div class="contact-form">
     <h3 data-ru="Напиши мне" data-en="Send me a message">
@@ -276,25 +276,25 @@
     <form id="message-form">
         <input
             type="text"
-            placeholder="Твоё имя"
+            placeholder="Твоё имя" data-ph-ru="Твоё имя" data-ph-en="Your name"
             required
         >
 
         <input
             type="email"
-            placeholder="Твоя почта"
+            placeholder="Твоя почта" data-ph-ru="Твоя почта" data-ph-en="Your email"
             required
         >
 
         <textarea
-            placeholder="Твоё сообщение"
+            placeholder="Твоё сообщение" data-ph-ru="Твоё сообщение" data-ph-en="Your message"
             rows="5"
             required
         ></textarea>
 
         <div class="g-recaptcha" data-sitekey="6LejR1MuAAAAAImzoIEv_Er2h_nJ_vNv3Q_tWXMk"></div>
         <button type="submit" id="send-button">
-    <span id="button-text">Отправить сообщение</span>
+    <span id="button-text" data-ru="Отправить сообщение" data-en="Send message">Отправить сообщение</span>
     <span id="button-loader">⏳</span>
 </button>
     </form>
@@ -311,6 +311,6 @@
 <button id="back-to-top" title="Наверх">↑</button>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-<script src="script.js"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>

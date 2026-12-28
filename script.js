@@ -44,6 +44,10 @@ themeButton.addEventListener("click", () => {
 
 // 3. Переключение языка
 
+function t(ru, en) {
+    return currentLanguage === "ru" ? ru : en;
+}
+
 const languageButton = document.getElementById("language-toggle");
 
 let currentLanguage = localStorage.getItem("language") || "ru";
@@ -55,10 +59,13 @@ function updateLanguage() {
         element.textContent = element.dataset[currentLanguage];
     });
 
+    document.querySelectorAll("[data-ph-ru]").forEach((field) => {
+        field.placeholder = currentLanguage === "ru" ? field.dataset.phRu : field.dataset.phEn;
+    });
+
     document.documentElement.lang = currentLanguage;
 
-    document.title =
-        currentLanguage === "ru" ? "Моё портфолио" : "My Portfolio";
+    document.title = "almkh — Web Developer Portfolio";
 
     languageButton.textContent =
         currentLanguage === "ru" ? "EN" : "RU";
@@ -136,12 +143,12 @@ messageForm.addEventListener("submit", function(event) {
     const captchaToken = grecaptcha.getResponse();
 
 if (!captchaToken) {
-    formStatus.textContent = "Подтверди, что ты не робот!";
+    formStatus.textContent = t("Подтверди, что ты не робот!", "Please confirm you are not a robot!");
     formStatus.className = "show error";
     return;
 }
     sendButton.disabled = true;
-buttonText.textContent = "Отправка...";
+buttonText.textContent = t("Отправка...", "Sending...");
 buttonLoader.classList.add("active");
 
     const inputs = messageForm.querySelectorAll("input");
@@ -149,7 +156,7 @@ buttonLoader.classList.add("active");
 
 
 if (!captchaToken) {
-    formStatus.textContent = "Подтверди, что ты не робот!";
+    formStatus.textContent = t("Подтверди, что ты не робот!", "Please confirm you are not a robot!");
     formStatus.className = "show error";
     return;
 }
@@ -166,22 +173,22 @@ const templateParams = {
     "template_iv0p2y8",
     templateParams
 ).then(() => {
-    formStatus.textContent = "✓ Сообщение успешно отправлено!";
+    formStatus.textContent = t("✓ Сообщение успешно отправлено!", "✓ Message sent!");
     formStatus.style.opacity = "1";
     formStatus.className = "show success";
     messageForm.reset();
     grecaptcha.reset();
     sendButton.disabled = false;
-buttonText.textContent = "Отправить сообщение";
+buttonText.textContent = t("Отправить сообщение", "Send message");
 buttonLoader.classList.remove("active");
 }).catch((error) => {
-    formStatus.textContent = "Ошибка отправки. Попробуй ещё раз.";
+    formStatus.textContent = t("Ошибка отправки. Попробуй ещё раз.", "Sending failed. Please try again.");
     formStatus.style.opacity = "1";
     formStatus.className = "show error";
     console.error(error);
     grecaptcha.reset();
     sendButton.disabled = false;
-buttonText.textContent = "Отправить сообщение";
+buttonText.textContent = t("Отправить сообщение", "Send message");
 buttonLoader.classList.remove("active");
 });
 });
