@@ -6,10 +6,10 @@
 <title>Змейка — almkh</title>
 <link rel="icon" href="favicon.png">
 <style>
-body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
-a{color:#55b9ff}
-canvas{width:min(100%,400px,60vh);aspect-ratio:1;background:#10243a;border:1px solid #55b9ff;border-radius:12px;touch-action:none}
-button{background:#142943;color:#fff;border:1px solid #55b9ff;border-radius:8px;font-size:20px;min-width:60px;padding:10px;margin:3px;cursor:pointer}
+body{margin:0;background:#0b0614;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+a{color:#a855f7}
+canvas{width:min(100%,400px,60vh);aspect-ratio:1;background:#160b29;border:1px solid #a855f7;border-radius:12px;touch-action:none}
+button{background:#24123f;color:#fff;border:1px solid #a855f7;border-radius:8px;font-size:20px;min-width:60px;padding:10px;margin:3px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -32,7 +32,7 @@ if (en) {
     document.getElementById("back").textContent = "← Back to portfolio";
 }
 start.textContent = en ? "New game" : "Новая игра";
-let snake, dir, next, food, score, timer;
+let snake, dir, next, food, score, timer, over;
 let best = Number(localStorage.getItem("snake-best")) || 0;
 
 function placeFood() {
@@ -42,9 +42,12 @@ function placeFood() {
 }
 function draw() {
     ctx.clearRect(0, 0, 400, 400);
-    ctx.fillStyle = "#ff7777";
-    ctx.fillRect(food.x * 20 + 2, food.y * 20 + 2, 16, 16);
-    ctx.fillStyle = "#55b9ff";
+    ctx.fillStyle = "#f0abfc";
+    const r = 7 + Math.sin(performance.now() / 150) * 2;
+    ctx.beginPath();
+    ctx.arc(food.x * 20 + 10, food.y * 20 + 10, r, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#a855f7";
     snake.forEach(p => ctx.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18));
     info.textContent = (en ? "Score: " : "Счёт: ") + score + (en ? " · Best: " : " · Рекорд: ") + best;
 }
@@ -57,6 +60,7 @@ function step() {
         body.some(p => p.x === head.x && p.y === head.y)) {
         clearInterval(timer);
         timer = null;
+        over = true;
         info.textContent = (en ? "Game over! Score: " : "Игра окончена! Счёт: ") + score;
         return;
     }
@@ -65,8 +69,16 @@ function step() {
         score++;
         if (score > best) { best = score; localStorage.setItem("snake-best", best); }
         placeFood();
+        if (score % 5 === 0) {
+            clearInterval(timer);
+            timer = setInterval(step, delay());
+        }
     }
     draw();
+}
+// каждые 5 очков змейка быстрее, но не быстрее 60 мс на шаг
+function delay() {
+    return Math.max(60, 130 - Math.floor(score / 5) * 12);
 }
 function reset() {
     clearInterval(timer);
@@ -74,13 +86,14 @@ function reset() {
     snake = [{ x: 10, y: 10 }];
     dir = next = [1, 0];
     score = 0;
+    over = false;
     placeFood();
     draw();
 }
 function turn(x, y) {
     if (snake.length > 1 && x === -dir[0] && y === -dir[1]) return;
     next = [x, y];
-    if (!timer) timer = setInterval(step, 130);
+    if (!timer) timer = setInterval(step, delay());
 }
 const keys = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
 addEventListener("keydown", e => {
@@ -90,6 +103,10 @@ document.querySelectorAll("[data-d]").forEach(b =>
     b.addEventListener("click", () => turn(...b.dataset.d.split(",").map(Number))));
 start.addEventListener("click", reset);
 reset();
+(function pulse() {
+    if (!over) draw();
+    requestAnimationFrame(pulse);
+})();
 </script>
 </body>
 </html>
