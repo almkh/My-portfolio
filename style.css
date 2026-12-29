@@ -923,3 +923,25 @@ body.light-theme #back-to-top {
 /* капча шириной 304px: на узких экранах уменьшаем */
 @media (max-width: 420px) { .g-recaptcha { transform: scale(0.9); transform-origin: left top; } }
 @media (max-width: 350px) { .g-recaptcha { transform: scale(0.8); } }
+
+/* ===== Новый стиль: чёрный фон, крупный шрифт, список проектов ===== */
+body:not(.light-theme) { background: #060606; }
+body:not(.light-theme) section, body:not(.light-theme) header, body:not(.light-theme) footer { background: transparent; }
+body:not(.light-theme) header { background: #060606; }
+.hero h1 { font-size: clamp(42px, 11vw, 130px); line-height: 0.95; text-transform: uppercase; letter-spacing: -0.04em; }
+section:not(.hero) > h2 { font-size: clamp(34px, 7vw, 76px); text-transform: uppercase; letter-spacing: -0.03em; line-height: 1; }
+.marquee { overflow: hidden; white-space: nowrap; background: #a855f7; color: #060606; font-weight: 800; font-size: 22px; padding: 14px 0; position: relative; z-index: 1; }
+.marquee div { display: inline-flex; animation: run 25s linear infinite; }
+.marquee span { padding-right: 0.5em; }
+@keyframes run { to { transform: translateX(-50%); } }
+.projects-container { display: flex; flex-direction: column; gap: 0; max-width: 1000px; margin-inline: auto; counter-reset: none; }
+#projects .project-card, body.light-theme #projects .project-card {
+    width: 100%; max-width: none; text-align: left; background: transparent; border: 0;
+    border-top: 1px solid rgba(168, 85, 247, 0.35); border-radius: 0; box-shadow: none;
+    padding: 30px 16px; transition: background 0.3s, padding 0.3s; transform: none;
+}
+#projects .project-card::before { display: none; }
+#projects .project-card h3 { font-size: clamp(26px, 5vw, 48px); text-transform: uppercase; margin: 8px 0; }
+#projects .project-card:hover { background: #a855f7; padding-left: 32px; }
+#projects .project-card:hover :is(span, h3, p, a) { color: #060606 !important; }
+@media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } }

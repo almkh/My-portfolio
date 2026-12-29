@@ -23,21 +23,6 @@ function startReveal() {
     revealItems.forEach((item) => observer.observe(item));
 }
 
-// Лёгкий наклон карточек проектов за курсором (только мышь)
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    document.querySelectorAll(".project-card").forEach((card) => {
-        card.addEventListener("pointermove", (e) => {
-            if (e.pointerType !== "mouse") return;
-            const box = card.getBoundingClientRect();
-            const x = (e.clientX - box.left) / box.width - 0.5;
-            const y = (e.clientY - box.top) / box.height - 0.5;
-            card.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateY(-8px)`;
-        });
-        card.addEventListener("pointerleave", () => (card.style.transform = ""));
-    });
-}
-
-
 // 2. Переключение темы
 
 const themeButton = document.getElementById("theme-toggle");
