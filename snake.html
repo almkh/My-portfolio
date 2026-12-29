@@ -6,10 +6,12 @@
 <title>Змейка — almkh</title>
 <link rel="icon" href="favicon.png">
 <style>
-body{margin:0;background:#0b0614;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
-a{color:#a855f7}
-canvas{width:min(100%,400px,60vh);aspect-ratio:1;background:#160b29;border:1px solid #a855f7;border-radius:12px;touch-action:none}
-button{background:#24123f;color:#fff;border:1px solid #a855f7;border-radius:8px;font-size:20px;min-width:60px;padding:10px;margin:3px;cursor:pointer;touch-action:manipulation}
+body{margin:0;background:#0a0a0a;color:#fff;font-family:Arial,sans-serif;text-align:center;padding:16px}
+a{color:#b6ff3b}
+canvas{width:min(100%,400px,60vh);aspect-ratio:1;background:#141414;border:1px solid #b6ff3b;border-radius:12px;touch-action:none}
+button{background:#1e1e1e;color:#fff;border:1px solid #b6ff3b;border-radius:8px;font-size:20px;min-width:60px;padding:10px;margin:3px;cursor:pointer;touch-action:manipulation}
+button, .btn, .button { background: #b6ff3b; color: #060606; }
+button:hover { background: #d4ff8a; }
 </style>
 </head>
 <body>
@@ -42,12 +44,12 @@ function placeFood() {
 }
 function draw() {
     ctx.clearRect(0, 0, 400, 400);
-    ctx.fillStyle = "#f0abfc";
+    ctx.fillStyle = "#ffffff";
     const r = 7 + Math.sin(performance.now() / 150) * 2;
     ctx.beginPath();
     ctx.arc(food.x * 20 + 10, food.y * 20 + 10, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = over ? "#ef4444" : "#a855f7";
+    ctx.fillStyle = over ? "#ef4444" : "#b6ff3b";
     snake.forEach(p => ctx.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18));
     info.textContent = (en ? "Score: " : "Счёт: ") + score + (en ? " · Best: " : " · Рекорд: ") + best;
 }

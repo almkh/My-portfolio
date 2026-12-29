@@ -16,7 +16,7 @@
             const sin = Math.sin(d.a);
             if (sin > 0 !== front) continue;
             const near = 1 - (d.r - 100) / 185; // ближе к центру — светлее
-            ctx.strokeStyle = `hsla(${272 + near * 20}, 100%, ${55 + near * 35}%, ${0.25 + near * 0.6})`;
+            ctx.strokeStyle = `hsla(0, 0%, ${65 + near * 35}%, ${0.25 + near * 0.6})`;
             ctx.lineWidth = d.w;
             ctx.beginPath();
             ctx.ellipse(0, d.y, d.r, d.r * 0.24, 0, d.a, d.a + 0.22);
@@ -30,10 +30,10 @@
         ctx.translate(size / 2, size / 2);
         ctx.rotate(-0.22);
         disk(false); // задняя половина диска
-        ctx.shadowColor = "#c084fc";
+        ctx.shadowColor = "#ffffff";
         ctx.shadowBlur = 45;
-        ctx.fillStyle = "#030205";
-        ctx.strokeStyle = "#f3e8ff";
+        ctx.fillStyle = "#000000";
+        ctx.strokeStyle = "#ffffff";
         ctx.lineWidth = 4;
         ctx.beginPath();
         ctx.arc(0, 0, 92, 0, Math.PI * 2);
