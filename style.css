@@ -296,29 +296,6 @@ html {
         margin: 12px 0 0;
     }
 }
-.hero h1 {
-    animation: titleAppear 1.2s ease backwards;
-}
-
-.hero p {
-    animation: titleAppear 1.5s ease backwards;
-}
-
-.hero a {
-    animation: titleAppear 1.8s ease backwards;
-}
-
-@keyframes titleAppear {
-    from {
-        opacity: 0;
-        transform: translateY(25px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 .project-card::before {
     content: "";
     position: absolute;
@@ -915,4 +892,15 @@ body.light-theme #back-to-top {
 }
 #message-form button {
     background: linear-gradient(90deg, #7e22ce, #9333ea);
+}
+
+/* Появление элементов */
+.reveal { opacity: 0; }
+.reveal.in { opacity: 1; animation: rise 0.8s ease backwards; }
+.reveal:not(.in) .progress { animation: none; }
+@keyframes rise {
+    from { opacity: 0; translate: 0 45px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reveal.in { animation: none; }
 }

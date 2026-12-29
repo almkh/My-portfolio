@@ -1,20 +1,41 @@
 
-// 1. Плавное появление элементов при прокрутке
-
-const sections = document.querySelectorAll("section");
+// 1. Анимации: элементы выезжают по очереди при прокрутке
+const revealItems = document.querySelectorAll(
+    ".hero > *, section:not(.hero) > h2, section:not(.hero) > p, .skill-card, .timeline-item, .project-card, .contact-form"
+);
+revealItems.forEach((item) => item.classList.add("reveal"));
 
 const observer = new IntersectionObserver((entries) => {
+    let order = 0;
     entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
+        if (!entry.isIntersecting) return;
+        // каждый следующий элемент появляется чуть позже
+        entry.target.style.animationDelay = order++ * 0.15 + "s";
+        entry.target.classList.add("in");
+        observer.unobserve(entry.target);
     });
 });
 
-sections.forEach((section) => {
-    section.classList.add("hidden");
-    observer.observe(section);
-});
+let revealStarted = false;
+function startReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    revealItems.forEach((item) => observer.observe(item));
+}
+
+// Лёгкий наклон карточек проектов за курсором (только мышь)
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+            if (e.pointerType !== "mouse") return;
+            const box = card.getBoundingClientRect();
+            const x = (e.clientX - box.left) / box.width - 0.5;
+            const y = (e.clientY - box.top) / box.height - 0.5;
+            card.style.transform = `perspective(700px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateY(-8px)`;
+        });
+        card.addEventListener("pointerleave", () => (card.style.transform = ""));
+    });
+}
 
 
 // 2. Переключение темы
@@ -104,6 +125,7 @@ for (let i = 0; i < 40; i++) {
 
 function hideLoader() {
     document.getElementById("loader").classList.add("hidden-loader");
+    startReveal();
 }
 
 window.addEventListener("load", () => setTimeout(hideLoader, 700));
