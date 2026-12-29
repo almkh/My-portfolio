@@ -102,13 +102,13 @@ for (let i = 0; i < 40; i++) {
 }
 // 6. Экран загрузки
 
-window.addEventListener("load", () => {
-    const loader = document.getElementById("loader");
+function hideLoader() {
+    document.getElementById("loader").classList.add("hidden-loader");
+}
 
-    setTimeout(() => {
-        loader.classList.add("hidden-loader");
-    }, 700);
-});
+window.addEventListener("load", () => setTimeout(hideLoader, 700));
+// запасной вариант: если что-то грузится слишком долго, не ждём
+setTimeout(hideLoader, 3000);
 // 7. Кнопка возврата наверх
 
 const backToTop = document.getElementById("back-to-top");
@@ -129,9 +129,9 @@ backToTop.addEventListener("click", () => {
 });
 // 8. Отправка сообщений через EmailJS
 
-emailjs.init({
-    publicKey: "rHILMdS9KKhRuilNQ"
-});
+if (window.emailjs) {
+    emailjs.init({ publicKey: "rHILMdS9KKhRuilNQ" });
+}
 
 const messageForm = document.getElementById("message-form");
 const formStatus = document.getElementById("form-status");
@@ -140,6 +140,11 @@ const buttonText = document.getElementById("button-text");
 const buttonLoader = document.getElementById("button-loader");
 messageForm.addEventListener("submit", function(event) {
     event.preventDefault();
+    if (!window.emailjs || !window.grecaptcha || !grecaptcha.getResponse) {
+        formStatus.textContent = t("Форма не загрузилась. Обнови страницу.", "The form did not load. Please reload the page.");
+        formStatus.className = "show error";
+        return;
+    }
     const captchaToken = grecaptcha.getResponse();
 
 if (!captchaToken) {
