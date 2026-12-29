@@ -91,6 +91,7 @@ function reset() {
     draw();
 }
 function turn(x, y) {
+    if (over) return;
     if (snake.length > 1 && x === -dir[0] && y === -dir[1]) return;
     next = [x, y];
     if (!timer) timer = setInterval(step, delay());

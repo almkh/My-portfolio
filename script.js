@@ -155,12 +155,6 @@ buttonLoader.classList.add("active");
     const message = messageForm.querySelector("textarea");
 
 
-if (!captchaToken) {
-    formStatus.textContent = t("Подтверди, что ты не робот!", "Please confirm you are not a robot!");
-    formStatus.className = "show error";
-    return;
-}
-
 const templateParams = {
     from_name: inputs[0].value,
     from_email: inputs[1].value,
