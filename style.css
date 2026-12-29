@@ -904,3 +904,22 @@ body.light-theme #back-to-top {
 @media (prefers-reduced-motion: reduce) {
     .reveal.in { animation: none; }
 }
+
+/* Удобство на телефоне */
+@media (max-width: 600px) {
+    nav { gap: 4px; }
+    nav a { padding: 10px 8px; }
+    .header-buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .contact-button { margin: 0; flex-basis: 100%; text-align: center; }
+    #theme-toggle, #language-toggle { min-height: 44px; font-size: 14px; }
+    section:not(.hero) { padding: 60px 20px; }
+    .hero { padding: 40px 20px; min-height: 0; }
+    .contact-form { padding: 24px 16px; }
+    /* 16px, чтобы iPhone не увеличивал страницу при вводе */
+    #message-form input, #message-form textarea { font-size: 16px; }
+    #send-button { min-height: 48px; font-size: 16px; }
+    .project-card a { display: inline-block; padding: 10px 0; }
+}
+/* капча шириной 304px: на узких экранах уменьшаем */
+@media (max-width: 420px) { .g-recaptcha { transform: scale(0.9); transform-origin: left top; } }
+@media (max-width: 350px) { .g-recaptcha { transform: scale(0.8); } }
