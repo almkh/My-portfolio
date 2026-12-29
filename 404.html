@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Страница не найдена — almkh</title>
+<link rel="icon" href="/My-portfolio/favicon.png">
+<style>
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;box-sizing:border-box;background:#0b0614;color:#fff;font-family:Arial,sans-serif}
+h1{font-size:96px;margin:0;color:#a855f7}
+a{color:#a855f7;border:1px solid #a855f7;border-radius:8px;padding:12px 20px;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>404</h1>
+<p id="text">Такой страницы нет.</p>
+<a id="home" href="/My-portfolio/">На главную</a>
+<script>
+if (localStorage.getItem("language") === "en") {
+    document.documentElement.lang = "en";
+    document.title = "Page not found — almkh";
+    document.getElementById("text").textContent = "This page does not exist.";
+    document.getElementById("home").textContent = "Back home";
+}
+</script>
+</body>
+</html>
