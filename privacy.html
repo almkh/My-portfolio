@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Политика конфиденциальности — almkh</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{max-width:680px;margin:0 auto;padding:24px 16px;background:#0b0614;color:#e9e0f5;font-family:Arial,sans-serif;line-height:1.6}
+a{color:#a855f7}
+h1,h2{color:#fff;line-height:1.3}
+</style>
+</head>
+<body>
+<p><a id="back" href="index.html">← На главную</a></p>
+<div id="ru">
+<h1>Политика конфиденциальности</h1>
+<p>Это личное портфолио almkh. Обновлено 30 декабря 2026 года.</p>
+<h2>Какие данные собираются</h2>
+<p>Только то, что вы сами пишете в форме: имя, почта и сообщение. Они нужны, чтобы ответить вам.</p>
+<h2>Кто участвует в обработке</h2>
+<p>Сообщения отправляются через сервис EmailJS. Защиту от спама обеспечивает Google reCAPTCHA, которая собирает технические данные о браузере и устройстве. Сайт размещён на GitHub Pages; GitHub может записывать IP-адреса посетителей.</p>
+<h2>Что хранится в браузере</h2>
+<p>Выбранные язык и тема, а также рекорд в «Змейке». reCAPTCHA может использовать файлы cookie.</p>
+<h2>Ваши права</h2>
+<p>Чтобы узнать, какие ваши данные у меня есть, или удалить их, напишите в <a href="https://t.me/almkhCEO">Telegram</a>. Письма хранятся, пока нужны для переписки.</p>
+</div>
+<div id="en" hidden>
+<h1>Privacy Policy</h1>
+<p>This is the personal portfolio of almkh. Updated December 30, 2026.</p>
+<h2>What is collected</h2>
+<p>Only what you type into the form: your name, email and message. They are used to reply to you.</p>
+<h2>Who helps process it</h2>
+<p>Messages are sent through EmailJS. Google reCAPTCHA protects against spam and collects technical data about your browser and device. The site is hosted on GitHub Pages; GitHub may log visitors' IP addresses.</p>
+<h2>What is stored in your browser</h2>
+<p>Your language and theme choice and your Snake high score. reCAPTCHA may use cookies.</p>
+<h2>Your rights</h2>
+<p>To see or delete your data, message me on <a href="https://t.me/almkhCEO">Telegram</a>. Messages are kept as long as needed for our correspondence.</p>
+</div>
+<script>
+if (localStorage.getItem("language") === "en") {
+    document.documentElement.lang = "en";
+    document.title = "Privacy Policy — almkh";
+    document.getElementById("back").textContent = "← Home";
+    document.getElementById("ru").hidden = true;
+    document.getElementById("en").hidden = false;
+}
+</script>
+</body>
+</html>
