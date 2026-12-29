@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Генератор идей — almkh</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{margin:0;background:#0b0614;color:#fff;font-family:Arial,sans-serif;padding:16px;text-align:center}
+main{max-width:520px;margin:48px auto}
+a{color:#a855f7}
+#idea{font-size:26px;line-height:1.5;min-height:160px;display:flex;align-items:center;justify-content:center;margin:24px 0;padding:24px;background:#160b29;border:1px solid #a855f7;border-radius:16px}
+button{background:#7e22ce;color:#fff;border:0;border-radius:8px;font-size:18px;padding:14px 28px;cursor:pointer}
+button:hover{background:#9333ea}
+p.note{color:#ad9fc2;font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html#projects" id="back">← Назад в портфолио</a>
+<main>
+<h1 id="title">Генератор идей</h1>
+<div id="idea" aria-live="polite"></div>
+<button id="next"></button>
+<p class="note" id="note">Сделан с помощью ИИ. Идеи берутся случайно из готового списка.</p>
+</main>
+<script>
+const en = localStorage.getItem("language") === "en";
+// чтобы добавить идею, допиши строку: ["по-русски", "in English"],
+const ideas = [
+    ["Список дел, который сохраняется после перезагрузки", "A to-do list that survives a page reload"],
+    ["Таймер для учёбы: 25 минут работы, 5 отдыха", "A study timer: 25 minutes of work, 5 of rest"],
+    ["Конвертер валют с курсом, который вводишь сам", "A currency converter with a rate you type in"],
+    ["Викторина из 10 вопросов о твоей любимой игре", "A 10-question quiz about your favourite game"],
+    ["Генератор случайных паролей", "A random password generator"],
+    ["Игра «Угадай число»", "A guess-the-number game"],
+    ["Дневник настроения с цветными днями", "A mood diary with coloured days"],
+    ["Калькулятор чаевых для компании друзей", "A tip calculator for a group of friends"],
+    ["Крестики-нолики на двоих", "Two-player tic-tac-toe"],
+    ["Тренажёр скорости печати", "A typing speed trainer"]
+];
+const idea = document.getElementById("idea");
+const next = document.getElementById("next");
+let last = -1;
+function show() {
+    let i;
+    do { i = Math.floor(Math.random() * ideas.length); } while (i === last);
+    last = i;
+    idea.textContent = ideas[i][en ? 1 : 0];
+}
+if (en) {
+    document.documentElement.lang = "en";
+    document.title = "Idea generator — almkh";
+    document.getElementById("title").textContent = "Idea generator";
+    document.getElementById("back").textContent = "← Back to portfolio";
+    document.getElementById("note").textContent = "Built with AI. Ideas are picked at random from a fixed list.";
+}
+next.textContent = en ? "Another idea" : "Ещё идея";
+next.addEventListener("click", show);
+show();
+</script>
+</body>
+</html>
