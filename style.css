@@ -1010,3 +1010,17 @@ header #theme-toggle, header #language-toggle { border-radius: 999px; }
 #journey .timeline-item h3 { font-size: clamp(20px, 3.5vw, 32px); text-transform: uppercase; margin: 0 0 6px; }
 #journey .timeline-item:hover { background: #a855f7; }
 #journey .timeline-item:hover :is(span, h3, p) { color: #060606; }
+
+/* ===== Фото на первом экране ===== */
+body main section.hero {
+    background:
+        linear-gradient(to bottom, transparent 65%, #060606),
+        linear-gradient(90deg, rgba(6, 6, 6, 0.75), rgba(6, 6, 6, 0.15)),
+        linear-gradient(#a855f7, #a855f7),
+        url("space.jpg") 30% center / cover no-repeat;
+    background-blend-mode: normal, normal, multiply, normal;
+}
+/* на фото текст всегда светлый, и в светлой теме тоже */
+body main section.hero :is(h1, p:not(.subtitle):not(.username)) { color: #fff; }
+body.light-theme main section.hero { background-image: linear-gradient(to bottom, transparent 85%, #fff), linear-gradient(90deg, rgba(6, 6, 6, 0.75), rgba(6, 6, 6, 0.3)), linear-gradient(#a855f7, #a855f7), url("space.jpg"); }
+body main section.hero :is(.subtitle, .username) { color: #e9d5ff; }
