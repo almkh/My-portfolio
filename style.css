@@ -976,3 +976,37 @@ header .contact-button { background: linear-gradient(135deg, #7e22ce, #d946ef); 
     header .header-buttons > button { min-height: 40px; }
 }
 header #theme-toggle, header #language-toggle { border-radius: 999px; }
+
+/* ===== Загрузочный экран ===== */
+#loader { background: #060606; transition: transform 0.7s cubic-bezier(.77,0,.18,1), visibility 0.7s; }
+#loader.hidden-loader { opacity: 1; transform: translateY(-100%); }
+.loader-content h1 { font-size: clamp(56px, 16vw, 130px); letter-spacing: -0.02em; color: #fff; text-shadow: none; display: flex; justify-content: center; overflow: hidden; margin: 0; }
+.loader-content h1 i { font-style: normal; animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 0.08s); }
+@keyframes letterUp { from { translate: 0 110%; } }
+.loader-line { width: 100%; height: 4px; background: linear-gradient(90deg, #7e22ce, #ff4fd8); transform-origin: left; animation: fill 1.2s ease forwards; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+/* ===== Навыки ===== */
+#skills { counter-reset: skill; }
+#skills .skill-card, body.light-theme #skills .skill-card {
+    counter-increment: skill; position: relative; text-align: left; overflow: hidden;
+    background: transparent; border: 1px solid rgba(168, 85, 247, 0.35); border-radius: 24px; padding: 26px 24px; box-shadow: none;
+}
+#skills .skill-card::after { content: "0" counter(skill); position: absolute; right: 16px; top: 8px; font-size: 64px; font-weight: 800; color: rgba(168, 85, 247, 0.22); }
+#skills .skill-card h3 { font-size: 22px; text-transform: uppercase; margin: 30px 0 8px; }
+#skills .skill-card:hover { background: #a855f7; }
+#skills .skill-card:hover :is(h3, p), #skills .skill-card:hover::after { color: #060606; }
+#skills .skill-card:hover .progress-bar { background: rgba(6, 6, 6, 0.25); }
+#skills .skill-card:hover .progress { background: #060606; }
+
+/* ===== Мой путь: крупный список ===== */
+#journey :is(.timeline, .timeline-item)::before, #journey :is(.timeline, .timeline-item)::after { display: none; }
+#journey .timeline { padding: 0; border: 0; max-width: 1000px; margin-inline: auto; gap: 0; }
+#journey .timeline-item, body.light-theme #journey .timeline-item {
+    display: flex; gap: 24px; align-items: flex-start; width: auto; margin: 0; padding: 28px 16px; text-align: left;
+    background: transparent; border: 0; border-top: 1px solid rgba(168, 85, 247, 0.35); border-radius: 0; box-shadow: none; transform: none;
+}
+#journey .timeline-item > span { font-size: clamp(36px, 7vw, 64px); font-weight: 800; line-height: 1; color: #a855f7; min-width: 1.5em; }
+#journey .timeline-item h3 { font-size: clamp(20px, 3.5vw, 32px); text-transform: uppercase; margin: 0 0 6px; }
+#journey .timeline-item:hover { background: #a855f7; }
+#journey .timeline-item:hover :is(span, h3, p) { color: #060606; }

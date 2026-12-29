@@ -113,7 +113,7 @@ function hideLoader() {
     startReveal();
 }
 
-window.addEventListener("load", () => setTimeout(hideLoader, 700));
+window.addEventListener("load", () => setTimeout(hideLoader, 1300));
 // запасной вариант: если что-то грузится слишком долго, не ждём
 setTimeout(hideLoader, 3000);
 // 7. Кнопка возврата наверх
