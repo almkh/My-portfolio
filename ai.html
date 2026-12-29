@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Что на фото? — almkh</title>
+<link rel="icon" href="favicon.png">
+<style>
+body{max-width:520px;margin:0 auto;padding:20px 16px;background:#0b0614;color:#fff;font-family:Arial,sans-serif;text-align:center}
+a{color:#a855f7}
+label{display:inline-block;background:#7e22ce;border-radius:10px;padding:14px 22px;cursor:pointer}
+input{display:block;margin:10px auto 0;max-width:100%;color:#cdbfe0}
+img{max-width:100%;max-height:50vh;border-radius:12px;margin-top:16px}
+li{list-style:none;background:#24123f;border-radius:8px;padding:10px;margin:8px 0}
+ul{padding:0}
+</style>
+</head>
+<body>
+<p><a id="back" href="index.html#projects">← Назад в портфолио</a></p>
+<h1 id="title">Что на фото?</h1>
+<p id="status">Загружаю нейросеть...</p>
+<label><span id="pick">Выбрать фото</span><input type="file" id="file" accept="image/*" disabled></label>
+<div><img id="photo" alt="" hidden></div>
+<ul id="result"></ul>
+<p id="note">Фото не отправляется на сервер. Названия предметов на английском.</p>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1/dist/mobilenet.min.js"></script>
+<script>
+const en = localStorage.getItem("language") === "en";
+const t = (ru, english) => en ? english : ru;
+const $ = id => document.getElementById(id);
+if (en) {
+    document.documentElement.lang = "en";
+    document.title = "What is in the photo? — almkh";
+    $("back").textContent = "← Back to portfolio";
+    $("title").textContent = "What is in the photo?";
+    $("pick").textContent = "Choose a photo";
+    $("note").textContent = "Your photo is not sent to a server.";
+    $("status").textContent = "Loading the model...";
+}
+let model;
+async function load() {
+    try {
+        model = await mobilenet.load({ version: 2, alpha: 1.0 });
+        $("file").disabled = false;
+        $("status").textContent = t("Готово! Выбери фото.", "Ready! Choose a photo.");
+    } catch (e) {
+        $("status").textContent = t("Не удалось загрузить нейросеть. Обнови страницу.", "Could not load the model. Refresh the page.");
+    }
+}
+$("file").addEventListener("change", async () => {
+    const file = $("file").files[0];
+    if (!file) return;
+    const img = $("photo");
+    $("result").textContent = "";
+    $("status").textContent = t("Думаю...", "Thinking...");
+    try {
+        img.src = URL.createObjectURL(file);
+        img.hidden = false;
+        await img.decode();
+        const guesses = await model.classify(img);
+        for (const g of guesses) {
+            const li = document.createElement("li");
+            li.textContent = g.className + " — " + Math.round(g.probability * 100) + "%";
+            $("result").appendChild(li);
+        }
+        $("status").textContent = t("Вот мои догадки:", "My best guesses:");
+    } catch (e) {
+        $("status").textContent = t("Не получилось прочитать фото. Попробуй другое.", "Could not read the photo. Try another one.");
+    }
+});
+load();
+</script>
+</body>
+</html>
