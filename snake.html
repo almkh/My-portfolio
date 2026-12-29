@@ -47,7 +47,7 @@ function draw() {
     ctx.beginPath();
     ctx.arc(food.x * 20 + 10, food.y * 20 + 10, r, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#a855f7";
+    ctx.fillStyle = over ? "#ef4444" : "#a855f7";
     snake.forEach(p => ctx.fillRect(p.x * 20 + 1, p.y * 20 + 1, 18, 18));
     info.textContent = (en ? "Score: " : "Счёт: ") + score + (en ? " · Best: " : " · Рекорд: ") + best;
 }
@@ -61,6 +61,7 @@ function step() {
         clearInterval(timer);
         timer = null;
         over = true;
+        draw();
         info.textContent = (en ? "Game over! Score: " : "Игра окончена! Счёт: ") + score;
         return;
     }
